@@ -6,7 +6,8 @@ A short, cozy, mobile-first browser game: make a matcha or hojicha latte step by
 
 ## Status
 - **M0 setup: done locally (2026-12-19).** Vite + TS, tokens from the portfolio, phone frame / tablet / phone layouts, Rise transitions, theme, dev flags, trace recorder + resampling with tests, input lab.
-- Not yet: GitHub repo, Vercel preview. **Ask Lynn before creating or changing anything on GitHub or Vercel** (planned repo: `lynn-linh/masuta`, public; site `masuta.vercel.app`).
+- Repo: **github.com/lynn-linh/masuta** (public; first push 2026-12-19). Commit identity is set locally to "Lynn Racelo" <273457173+lynn-linh@users.noreply.github.com> (never a real email). `docs/PRD.md` is public: no bylines or personal names in it.
+- Not yet: Vercel preview (`masuta.vercel.app`), connected by Lynn in the Vercel dashboard. **Ask Lynn before creating or changing anything on GitHub or Vercel.**
 - Next: **M1 gray-box run** (all 5 steps with plain shapes, scoring unit-tested from recorded traces). Build ugly first.
 
 ## Commands
