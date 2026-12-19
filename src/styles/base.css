@@ -1,0 +1,74 @@
+/* Layout: phone frame on desktop, full screen on phones and tablets (PRD: Platforms). */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--font-sans);
+  overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent;
+}
+h1, h2, p { margin: 0; }
+button { font: inherit; color: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.stage { position: relative; height: 100dvh; }
+.frame-slot { position: relative; }
+.frame {
+  box-sizing: content-box; position: absolute; top: 0; left: 0;
+  transform: scale(var(--s, 1)); transform-origin: 0 0;
+}
+.screen {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  background: var(--paper); touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  view-transition-name: screen;
+}
+
+/* Phone and tablet: full screen, game centered when the screen is wider than the game. */
+.stage:not([data-mode="desktop"]) .frame-slot { margin: 0 auto; }
+.stage:not([data-mode="desktop"]) .side,
+.stage:not([data-mode="desktop"]) .backdrop { display: none; }
+.stage[data-mode="tablet"] { background: var(--paper-deep); }
+
+/* Desktop: the phone frame on the forest band, with a side panel. */
+.stage[data-mode="desktop"] {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-12);
+  padding: 32px; background: var(--paper);
+}
+.stage[data-mode="desktop"] .frame {
+  border: 12px solid #1f1a17; border-radius: 52px; box-shadow: 8px 8px 0 #050a07; background: #1f1a17;
+}
+.stage[data-mode="desktop"] .screen { border-radius: 40px; }
+.backdrop { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.backdrop__band { height: 46%; }
+.backdrop__ground { height: 6px; background: var(--moss); border-bottom: 2px solid var(--ink); }
+.side { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); width: 300px; }
+.side__card { max-width: 300px; }
+.side__back { color: var(--on-forest); }
+
+/* Rise (the portfolio's page transition), applied to the game screen only. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-vt="rise"]::view-transition-group(screen) { animation-duration: 640ms; }
+  html[data-vt="rise"]::view-transition-new(screen) { animation: rise-in 640ms cubic-bezier(.2, .7, .2, 1) both; }
+  html[data-vt="rise"]::view-transition-old(screen) { animation: rise-out 640ms cubic-bezier(.2, .7, .2, 1) both; }
+}
+@keyframes rise-in {
+  from { transform: translateY(64px); clip-path: inset(100% 0 0 0 round 24px 24px 0 0); }
+  to { transform: none; clip-path: inset(0 0 0 0 round 24px 24px 0 0); }
+}
+@keyframes rise-out { to { opacity: .55; transform: translateY(-24px); } }
+.view--fade-in { animation: fade-in 240ms ease-out; }
+@keyframes fade-in { from { opacity: 0; } }
+.is-static *, .is-static *::before, .is-static *::after { animation: none !important; transition: none !important; }
+
+/* Landscape phones: ask to turn upright (the game is portrait). */
+.rotate { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .stage { display: none; }
+  .rotate { display: grid; place-items: center; height: 100dvh; padding: 24px; font: 400 15px/24px var(--font-mono); text-align: center; }
+}
+
+.debug {
+  position: fixed; left: 8px; bottom: 8px; z-index: 10; padding: 4px 8px;
+  font: 400 12px/18px var(--font-mono); color: var(--on-forest); background: #11301fcc; border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+.backdrop__band.lr-forest { border: 0; border-radius: 0; }

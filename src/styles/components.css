@@ -1,0 +1,48 @@
+/* Copied from the portfolio's design system (_source/components/bundle.css): Button, AvatarIntro dialogue, .lr-forest.
+   Keep in step with the portfolio; change it there first. */
+/* Button — mono labels, pixel press */
+.lr-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 10px 18px; border-radius: var(--radius-sm); border: 2px solid transparent;
+  font: 600 14px/20px var(--font-mono); text-decoration: none; cursor: pointer;
+  transition: transform .08s steps(2), box-shadow .08s steps(2);
+}
+.lr-btn:focus-visible { outline: 2px solid var(--persimmon-ink); outline-offset: 3px; }
+.lr-btn--primary { background: var(--moss); color: var(--on-moss); border-color: var(--ink); box-shadow: var(--shadow-pixel); }
+.lr-btn--primary:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.lr-btn--primary:active { transform: translate(3px, 3px); box-shadow: none; }
+.lr-btn__spark { width: 14px; height: 14px; fill: var(--butter); shape-rendering: crispEdges; }
+.lr-btn--secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.lr-btn--secondary:hover { background: var(--mist); }
+.lr-btn--link { padding: 10px 0; color: var(--persimmon-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.lr-btn--link:hover { text-decoration-thickness: 2px; }
+@media (prefers-reduced-motion: reduce) { .lr-btn { transition: none; } }
+
+.lr-dialogue {
+  position: relative; max-width: 360px; padding: var(--space-4);
+  background: var(--paper); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: var(--radius-sm); box-shadow: var(--shadow-pixel);
+  font: 400 15px/24px var(--font-mono);
+}
+.lr-dialogue__name { display: block; margin-bottom: 4px; font: 600 12px/16px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--moss-ink); }
+.lr-dialogue__next { display: inline-block; width: 8px; height: 8px; margin-left: 6px; background: var(--persimmon); animation: lr-blink 1s steps(1) infinite; }
+@keyframes lr-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lr-dialogue__next { animation: none; } }
+
+.lr-forest {
+  /* stepped, dithered gradient: six hard bands from forest-light (top) to forest-deep (bottom), a 4px checker row at each step */
+  background:
+    conic-gradient(color-mix(in oklab, var(--forest-light), var(--forest-deep) 0%) 25%, transparent 0 50%, color-mix(in oklab, var(--forest-light), var(--forest-deep) 0%) 0 75%, transparent 0) 0 16.67% / 8px 8px repeat-x,
+    conic-gradient(color-mix(in oklab, var(--forest-light), var(--forest-deep) 20%) 25%, transparent 0 50%, color-mix(in oklab, var(--forest-light), var(--forest-deep) 20%) 0 75%, transparent 0) 0 33.33% / 8px 8px repeat-x,
+    conic-gradient(color-mix(in oklab, var(--forest-light), var(--forest-deep) 40%) 25%, transparent 0 50%, color-mix(in oklab, var(--forest-light), var(--forest-deep) 40%) 0 75%, transparent 0) 0 50.00% / 8px 8px repeat-x,
+    conic-gradient(color-mix(in oklab, var(--forest-light), var(--forest-deep) 60%) 25%, transparent 0 50%, color-mix(in oklab, var(--forest-light), var(--forest-deep) 60%) 0 75%, transparent 0) 0 66.67% / 8px 8px repeat-x,
+    conic-gradient(color-mix(in oklab, var(--forest-light), var(--forest-deep) 80%) 25%, transparent 0 50%, color-mix(in oklab, var(--forest-light), var(--forest-deep) 80%) 0 75%, transparent 0) 0 83.33% / 8px 8px repeat-x,
+    linear-gradient(to bottom,
+      color-mix(in oklab, var(--forest-light), var(--forest-deep) 0%) 0.00% 16.67%,
+      color-mix(in oklab, var(--forest-light), var(--forest-deep) 20%) 16.67% 33.33%,
+      color-mix(in oklab, var(--forest-light), var(--forest-deep) 40%) 33.33% 50.00%,
+      color-mix(in oklab, var(--forest-light), var(--forest-deep) 60%) 50.00% 66.67%,
+      color-mix(in oklab, var(--forest-light), var(--forest-deep) 80%) 66.67% 83.33%,
+      color-mix(in oklab, var(--forest-light), var(--forest-deep) 100%) 83.33% 100.00%);
+  color: var(--on-forest); border: 1px solid var(--line); border-radius: var(--radius-md);
+}

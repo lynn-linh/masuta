@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vercel/
+.DS_Store
+*.local
+# Raw AI art stays local until the cleanup script turns it into sprites (M2)
+art/raw/

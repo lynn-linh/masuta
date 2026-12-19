@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#173f2e" />
+    <meta name="description" content="masutā: a cozy pixel-art matcha game. Sift, heat, whisk and pour your way to a latte." />
+    <title>masutā · a matcha game</title>
+    <script>
+      // Set the theme before paint (same order as the portfolio: ?night/?day, then the saved choice).
+      (function () {
+        var q = location.search, t = /[?&]night\b/.test(q) ? "dark" : /[?&]day\b/.test(q) ? "light" : null;
+        try { t = t || localStorage.getItem("masuta-theme"); } catch (e) {}
+        if (t === "dark") document.documentElement.dataset.theme = "dark";
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="stage" id="stage">
+      <div class="backdrop" aria-hidden="true"><div class="backdrop__band lr-forest"></div><div class="backdrop__ground"></div></div>
+      <div class="frame-slot" id="frame-slot">
+        <main class="frame" id="frame" aria-label="masutā game">
+          <div class="screen" id="screen"></div>
+          <p class="sr-only" id="live" aria-live="polite"></p>
+        </main>
+      </div>
+      <aside class="side" id="side" aria-label="About this game">
+        <div class="lr-dialogue side__card">
+          <span class="lr-dialogue__name">masutā · マスター</span>
+          A cozy matcha game: sift, heat, whisk and pour your way to a latte.<span class="lr-dialogue__next" aria-hidden="true"></span>
+        </div>
+        <a class="lr-btn lr-btn--link side__back" href="https://lynn-linh.github.io/#projects">← Back to portfolio</a>
+      </aside>
+    </div>
+    <div class="rotate" role="status">Turn your phone upright to play.</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
