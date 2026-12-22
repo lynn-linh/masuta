@@ -123,7 +123,7 @@ describe("resample", () => {
   });
 
   it("measures the device's sample rate", () => {
-    const s = { id: 1, kind: "pen" as const, points: zigzag(120), cancelled: false };
+    const s = { id: 1, kind: "pen" as const, points: zigzag(120), cancelled: false, open: false };
     expect(sampleRate(s)).toBeCloseTo(120, 0);
   });
 });
