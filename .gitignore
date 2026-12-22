@@ -5,3 +5,5 @@ dist/
 *.local
 # Raw AI art stays local until the cleanup script turns it into sprites (M2)
 art/raw/
+test-results/
+playwright-report/

@@ -26,6 +26,7 @@ import { whisk } from "./game/scenes/whisk.ts";
 import { pour } from "./game/scenes/pour.ts";
 import { swirl } from "./game/scenes/swirl.ts";
 import { loadSettings } from "./game/settings.ts";
+import { getRun } from "./game/run.ts";
 import { randomSeed } from "./game/rng.ts";
 import { mountDebug } from "./ui/debug.ts";
 
@@ -69,4 +70,8 @@ const router = new Router(
 );
 router.go(flags.replay ? "replay" : flags.step ?? "title");
 
-if (flags.debug) mountDebug(frame, () => router.current ?? "—", seed);
+if (flags.debug) {
+  mountDebug(frame, () => router.current ?? "—", seed);
+  // For the fixture recorder (tests/e2e/record.spec.ts) and poking around in the console.
+  (window as unknown as { masuta: unknown }).masuta = { getRun };
+}

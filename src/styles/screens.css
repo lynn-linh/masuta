@@ -111,3 +111,4 @@ th, td { padding: 2px 4px; border-bottom: 1px solid var(--line); text-align: lef
 td { text-align: right; }
 .retry { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
 .replay__out { width: 100%; }
+.choice:has(input[type="file"]) { flex-wrap: wrap; }

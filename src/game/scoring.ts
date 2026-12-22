@@ -509,7 +509,7 @@ export function whiskSim(trace: Trace, o: ScoreOpts, now = lastT(trace)): WhiskS
   };
   if (usedPointer) {
     raw["stroke width (px)"] = Math.round(mean(swings.map((s) => s.amp)));
-    raw["width spread (CV)"] = r1(cv(swings.map((s) => s.amp)) * 100) / 100;
+    raw["width spread (CV)"] = r2(cv(swings.map((s) => s.amp)));
     raw["inside the bowl (%)"] = pointsAll ? pct(pointsIn / pointsAll) : 0;
   }
   if (o.clumps) raw["clumps to break up"] = o.clumps;
