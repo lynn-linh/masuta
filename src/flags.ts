@@ -1,7 +1,7 @@
 // Dev flags, like the portfolio's ?static (PRD: Dev flags).
 export const SCREENS = [
   "title", "choose", "sift", "water", "whisk", "pour", "swirl", "results",
-  "usucha", "map", "how-to", "settings", "input-lab",
+  "usucha", "map", "how-to", "settings", "input-lab", "replay",
 ] as const;
 export type ScreenId = (typeof SCREENS)[number];
 
@@ -16,6 +16,8 @@ export interface Flags {
   replay?: string;
   theme?: "light" | "dark";
   relaxed: boolean;
+  /** The drink for a run opened straight on a step: ?drink=hojicha-hot (default matcha-iced). */
+  drink?: "matcha-iced" | "hojicha-hot" | "usucha";
   /** Hit areas, fps, layout and live scores. */
   debug: boolean;
 }
@@ -31,6 +33,8 @@ export function parseFlags(search: string): Flags {
   };
   if (step && (SCREENS as readonly string[]).includes(step)) flags.step = step as ScreenId;
   if (seed !== null && seed.trim() !== "" && Number.isFinite(Number(seed))) flags.seed = Math.trunc(Number(seed));
+  const drink = q.get("drink");
+  if (drink === "matcha-iced" || drink === "hojicha-hot" || drink === "usucha") flags.drink = drink;
   const replay = q.get("replay");
   if (replay) flags.replay = replay;
   if (q.has("night")) flags.theme = "dark";

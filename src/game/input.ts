@@ -9,7 +9,12 @@ export type KeyPhase = "keydown" | "keyup";
 /** t is ms since the recording started; x, y are logical frame px (0..390 across). */
 export interface PointerSample { t: number; k: PointerPhase; id: number; x: number; y: number; p: PointerKind }
 export interface KeySample { t: number; k: KeyPhase; key: string }
-export type TraceEvent = PointerSample | KeySample;
+/** A scene's own moment, e.g. Water's "pour now" button. Recorded so replays and scoring see it. */
+export interface MarkSample { t: number; k: "mark"; name: string }
+export type TraceEvent = PointerSample | KeySample | MarkSample;
+
+/** What a step needs besides the input to score the same way again (drink, Relaxed mode, clumps from sifting). */
+export interface TraceContext { drink?: string; relaxed?: boolean; clumps?: number }
 
 export interface Trace {
   v: 1;
@@ -20,11 +25,13 @@ export interface Trace {
   /** Logical size of the area the coordinates are in. */
   width: number;
   height: number;
+  ctx?: TraceContext;
   events: TraceEvent[];
 }
 
 export interface Point { t: number; x: number; y: number }
-export interface Stroke { id: number; kind: PointerKind; points: Point[]; cancelled: boolean }
+/** `open`: the pointer was still down when the trace ended (a live stroke). */
+export interface Stroke { id: number; kind: PointerKind; points: Point[]; cancelled: boolean; open: boolean }
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
@@ -38,7 +45,7 @@ export class TraceRecorder {
   private down = new Set<number>();
   readonly trace: Omit<Trace, "events">;
 
-  constructor(opts: { step: string; width: number; height: number; seed?: number; now: number; startedAt?: string }) {
+  constructor(opts: { step: string; width: number; height: number; seed?: number; now: number; startedAt?: string; ctx?: TraceContext }) {
     this.t0 = opts.now;
     this.trace = {
       v: 1,
@@ -47,6 +54,7 @@ export class TraceRecorder {
       height: opts.height,
       startedAt: opts.startedAt ?? new Date().toISOString(),
       ...(opts.seed === undefined ? {} : { seed: opts.seed }),
+      ...(opts.ctx ? { ctx: opts.ctx } : {}),
     };
   }
 
@@ -61,6 +69,10 @@ export class TraceRecorder {
 
   key(k: KeyPhase, key: string, now: number): void {
     this.events.push({ t: round1(now - this.t0), k, key });
+  }
+
+  mark(name: string, now: number): void {
+    this.events.push({ t: round1(now - this.t0), k: "mark", name });
   }
 
   get length(): number { return this.events.length; }
@@ -78,7 +90,7 @@ export function strokes(trace: Pick<Trace, "events">): Stroke[] {
   for (const e of trace.events) {
     if (!isPointer(e)) continue;
     if (e.k === "down") {
-      const s: Stroke = { id: e.id, kind: e.p, points: [{ t: e.t, x: e.x, y: e.y }], cancelled: false };
+      const s: Stroke = { id: e.id, kind: e.p, points: [{ t: e.t, x: e.x, y: e.y }], cancelled: false, open: true };
       open.set(e.id, s);
       done.push(s);
       continue;
@@ -90,6 +102,7 @@ export function strokes(trace: Pick<Trace, "events">): Stroke[] {
     if (!last || last.t !== e.t || last.x !== e.x || last.y !== e.y) s.points.push({ t: e.t, x: e.x, y: e.y });
     if (e.k === "up" || e.k === "cancel") {
       s.cancelled = e.k === "cancel";
+      s.open = false;
       open.delete(e.id);
     }
   }
@@ -99,7 +112,7 @@ export function strokes(trace: Pick<Trace, "events">): Stroke[] {
 /** Times of each press (pointer down or keydown of the given keys). */
 export function presses(trace: Pick<Trace, "events">, keys: readonly string[] = [" "]): number[] {
   return trace.events
-    .filter((e) => e.k === "down" || (e.k === "keydown" && keys.includes((e as KeySample).key)))
+    .filter((e) => e.k === "down" || (e.k === "keydown" && keys.includes(e.key)))
     .map((e) => e.t);
 }
 

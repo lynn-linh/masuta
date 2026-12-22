@@ -68,7 +68,7 @@ button { font: inherit; color: inherit; }
 
 .debug {
   position: fixed; left: 8px; bottom: 8px; z-index: 10; padding: 4px 8px;
-  font: 400 12px/18px var(--font-mono); color: var(--on-forest); background: #11301fcc; border-radius: var(--radius-sm);
+  font: 400 12px/18px var(--font-mono); color: var(--on-forest); background: #11301fcc; border-radius: var(--radius-sm); white-space: pre-line;
   pointer-events: none;
 }
 .backdrop__band.lr-forest { border: 0; border-radius: 0; }

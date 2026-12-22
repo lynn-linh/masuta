@@ -1,5 +1,9 @@
-// ?debug overlay: layout, fps, screen, seed. Hit areas and live scores join it in M1.
+// ?debug overlay: layout, fps, screen, seed, and the current step's live scores (hit areas draw in each scene).
 import type { Frame } from "./frame.ts";
+
+let extra = "";
+/** A second line for the overlay, e.g. a step's live scores. */
+export const setDebugExtra = (text: string): void => { extra = text; };
 
 export function mountDebug(frame: Frame, screen: () => string, seed: number): void {
   const el = document.createElement("div");
@@ -16,7 +20,7 @@ export function mountDebug(frame: Frame, screen: () => string, seed: number): vo
       frames = 0;
       t0 = now;
       const f = frame.info;
-      el.textContent = `${fps.toFixed(0)} fps · ${f.mode} ×${f.scale.toFixed(2)} · ${f.width}×${f.height} · ${screen()} · seed ${seed}`;
+      el.textContent = `${fps.toFixed(0)} fps · ${f.mode} ×${f.scale.toFixed(2)} · ${f.width}×${f.height} · ${screen()} · seed ${seed}${extra ? `\n${extra}` : ""}`;
     }
     requestAnimationFrame(tick);
   };
