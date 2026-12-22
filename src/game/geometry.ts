@@ -12,7 +12,7 @@ export const siftGeo = (a: Area) => ({
 
 export const waterGeo = (a: Area) => ({
   thermoX: 66,
-  thermoTop: Math.round(a.height * 0.2),
+  thermoTop: Math.round(a.height * 0.26),
   thermoBottom: Math.round(a.height * 0.72),
   bowlX: 250,
   bowlY: Math.round(a.height * 0.68),
